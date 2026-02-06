@@ -1,0 +1,36 @@
+<div class="container container__page-content">
+    <div>
+        <button aria-label="Ir atrás" class="btn btn__primary-solid header__button-burger-menu" onclick="handleGoBack()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button aria-label="Ir adenlante" class="btn btn__primary-solid header__button-burger-menu" onclick="handleForward()">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+    <h2>Tareas por hacer</h2>
+    <div class="grid">
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4">
+            <form class="form__container" onsubmit="handleSubmit(event)">
+                <div class="form__input-group">
+                    <label for="title">Tìtulo de la tarea</label>
+                    <input id="title" name="title" type="text" class="form__input">
+                    <span id="title-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="dueDate">Vencimiento de la tarea</label>
+                    <input id="dueDate" name="dueDate" type="date" class="form__input">
+                    <span id="dueDate-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="body">Descripción</label>
+                    <textarea id="body" name="body" class="form__input"></textarea>
+                    <span id="body-error-text" class="form__input-helper"></span>
+                </div>
+                <button type="submit" class="btn btn__secondary-solid"><i class="fa-regular fa-save mr-3"></i>Guardar tarea</button>
+            </form>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4">
+            <div id="todos-container"></div>
+        </div>
+    </div>
+</div>

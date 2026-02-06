@@ -1,0 +1,71 @@
+<div class="container container__page-content">
+    <div>
+        <button aria-label="Ir atrás" class="btn btn__primary-solid header__button-burger-menu" onclick="handleGoBack()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button aria-label="Ir adenlante" class="btn btn__primary-solid header__button-burger-menu" onclick="handleForward()">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+    <h2>Alta de productos</h2>
+    <div class="grid">
+        <div class="col-xs-12 col-md-6">
+            <form class="form__container" onsubmit="handleUploadSubmit(event)">
+                <div class="form__input-group">
+                    <label for="name">Nombre</label>
+                    <input id="name" name="name" type="text" class="form__input">
+                    <span id="name-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="price">Precio</label>
+                    <input id="price" name="price" type="number" class="form__input">
+                    <span id="price-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="stock">Stock</label>
+                    <input id="stock" name="stock" type="number" class="form__input">
+                    <span id="stock-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="brand">Marca</label>
+                    <input id="brand" name="brand" type="text" class="form__input">
+                    <span id="brand-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="category">Categoria</label>
+                    <input id="category" name="category" type="text" class="form__input">
+                    <span id="category-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="shortDescription">Descripción corta</label>
+                    <input id="shortDescription" name="shortDescription" type="text" class="form__input">
+                    <span id="shortDescription-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="largeDescription">Descripción large</label>
+                    <input id="largeDescription" name="shortDescription" type="text" class="form__input">
+                    <span id="largeDescription-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group form__checkbox">
+                    <input id="freeDelivey" name="shortDescription" type="checkbox" class="form__input">
+                    <label for="freeDelivey">Envío gratuito</label>
+                </div>
+                <div class="form__input-group">
+                    <label for="ageFrom">Edad desde</label>
+                    <input id="ageFrom" name="ageFrom" type="number" class="form__input">
+                    <span id="ageFrom-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="ageTo">Edad hasta</label>
+                    <input id="ageTo" name="ageTo" type="number" class="form__input">
+                    <span id="ageTo-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="photo">Imagen</label>
+                    <input id="photo" name="photo" type="file" class="form__input">
+                </div>
+                <button type="submit" class="btn btn__secondary-solid"><i class="fa-regular fa-save mr-3"></i>Guardar producto</button>
+            </form>
+        </div>
+    </div>
+</div>

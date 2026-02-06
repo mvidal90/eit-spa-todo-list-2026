@@ -1,0 +1,38 @@
+<div class="container container__page-content">
+    <div>
+        <button aria-label="Ir atrás" class="btn btn__primary-solid header__button-burger-menu" onclick="handleGoBack()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button aria-label="Ir adenlante" class="btn btn__primary-solid header__button-burger-menu" onclick="handleForward()">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+    <h2>Contactanos</h2>
+    <div class="grid">
+        <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4">
+            <form class="form__container" onsubmit="handleContactSubmit(event)">
+                <div class="form__input-group">
+                    <label for="fullName">Nombre completo</label>
+                    <input id="fullName" name="fullName" type="text" class="form__input">
+                    <span id="fullName-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" class="form__input">
+                    <span id="email-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="subject">Asunto</label>
+                    <input id="subject" name="subject" type="text" class="form__input">
+                    <span id="subject-error-text" class="form__input-helper"></span>
+                </div>
+                <div class="form__input-group">
+                    <label for="body">Mensaje</label>
+                    <textarea id="body" name="body" class="form__input"></textarea>
+                    <span id="body-error-text" class="form__input-helper"></span>
+                </div>
+                <button type="submit" class="btn btn__secondary-solid"><i class="fa-regular fa-paper-plane mr-3"></i>Enviar mensaje</button>
+            </form>
+        </div>
+    </div>
+</div>

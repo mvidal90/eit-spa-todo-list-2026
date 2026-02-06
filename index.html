@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mi-ecommerce.com</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <header class="header__container">
+        <div class="container d-flex justify-between align-center">
+            <div class="d-flex">
+                <button aria-label="Abrir menú" class="btn btn__primary-solid header__button-burger-menu" onclick="handleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1 onclick="onLoadTemplate('home')">Mi ecommerce</h1>
+            </div>
+            <div class="header__content">
+                <nav class="header__navigation">
+                    <ul>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('todos')">Tareas</a></li>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('upload')">Alta</a></li>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('contact')">Contactanos</a></li>
+                    </ul>
+                </nav>
+                <form class="header__searcher-form">
+                    <label for="search" hidden>Buscar</label>
+                    <input id="search" name="search" placeholder="Buscar..." class="header__searcher-input">
+                    <button class="btn btn__secondary-solid">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <aside id="menu" class="header__menu">
+        <div class="header__content">
+                <form class="header__searcher-form">
+                    <label for="search" hidden>Buscar</label>
+                    <input id="search" name="search" placeholder="Buscar..." class="header__searcher-input">
+                    <button class="btn btn__secondary-solid">Buscar</button>
+                </form>
+                <nav class="header__navigation">
+                    <ul>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('todos')">Tareas</a></li>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('upload')">Alta</a></li>
+                        <li><a class="header__navigation-link" onclick="onLoadTemplate('contact')">Contactanos</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </aside>
+    <main class="layout__container"></main>
+    <footer class="footer__container">
+        <span class="footer__copy">mi-eccomerce.com - Copyrigth 2026</span>
+    </footer>
+    <script src="/js/index.js"></script>
+    <script src="/js/routes.js"></script>
+    <script src="/js/contact.js"></script>
+    <script src="/js/upload-products.js"></script>
+    <script src="/js/todos.js"></script>
+    <script src="https://kit.fontawesome.com/70fd3fb018.js" crossorigin="anonymous"></script>
+</body>
+</html>
