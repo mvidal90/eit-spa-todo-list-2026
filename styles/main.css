@@ -95,6 +95,7 @@ a {
 .card__product-container .card__product-content .card__product-content-button {
   display: flex;
   justify-content: end;
+  gap: 8px;
 }
 
 .form__container {

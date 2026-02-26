@@ -23,7 +23,7 @@
                         <li><a class="header__navigation-link" onclick="onLoadTemplate('contact')">Contactanos</a></li>
                     </ul>
                 </nav>
-                <form class="header__searcher-form">
+                <form class="header__searcher-form" onsubmit="searchTodo(event)">
                     <label for="search" hidden>Buscar</label>
                     <input id="search" name="search" placeholder="Buscar..." class="header__searcher-input">
                     <button class="btn btn__secondary-solid">Buscar</button>
@@ -56,7 +56,8 @@
     <script src="/js/routes.js"></script>
     <script src="/js/contact.js"></script>
     <script src="/js/upload-products.js"></script>
-    <script src="/js/todos.js"></script>
+    <!-- <script src="/js/todos.js"></script> -->
+    <script src="/js/todos-api.js"></script>
     <script src="https://kit.fontawesome.com/70fd3fb018.js" crossorigin="anonymous"></script>
 </body>
 </html>

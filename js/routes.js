@@ -9,7 +9,12 @@ const onLoadTemplate = template => {
     }
     const xhr = new XMLHttpRequest
     xhr.open("GET", `../templates/${template}.html`)
-    xhr.addEventListener("load", () => mainElement.innerHTML = xhr.response)
+    xhr.addEventListener("load", () => {
+        mainElement.innerHTML = xhr.response
+        if (template === 'todos' && typeof window.initTodos === 'function') {
+            window.initTodos()
+        }
+    })
     xhr.send()
 }
 

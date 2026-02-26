@@ -10,7 +10,8 @@
     <h2>Tareas por hacer</h2>
     <div class="grid">
         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4">
-            <form class="form__container" onsubmit="handleSubmit(event)">
+            <form id="todo-form" class="form__container" onsubmit="handleSubmit(event)">
+                <input type="hidden" id="id" name="id" class="form__input">
                 <div class="form__input-group">
                     <label for="title">Tìtulo de la tarea</label>
                     <input id="title" name="title" type="text" class="form__input">
