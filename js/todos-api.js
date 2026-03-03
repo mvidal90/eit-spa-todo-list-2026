@@ -1,4 +1,5 @@
 
+const MOCKAPI_URL = "https://698e6503aded595c2531c0eb.mockapi.io/api/todos"
 
 const todoCard = (id, title, dueDate, body) => {
     const card = document.createElement("div")
@@ -19,20 +20,72 @@ const todoCard = (id, title, dueDate, body) => {
     return card
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    window.initTodos = async () => {
-        const todosContainer = document.getElementById("todos-container")
-        const response = await fetch("https://698e6503aded595c2531c0eb.mockapi.io/api/todos")
-        const todoList = await response.json()
-        if (todosContainer) {
-            for (let index = 0; index < todoList.length; index++) {
-                const todo = todoList[index];
-                const renderCard = todoCard(todo.id, todo.title, todo.dueDate, todo.body)
-                todosContainer.appendChild(renderCard)
+const handleSubmit = async e => {
+    e.preventDefault()
+    const todosContainer = document.querySelector("#todos-container")
+
+    const inputs = document.getElementsByClassName("form__input");
+    const values = {};
+    let isValid = true;
+    
+    for (let i = 0; i < inputs.length; i++) {
+        const field = inputs[i];
+        const fieldName = field.name;
+        const fieldValue = field.value;
+        const helperText = document.getElementById(`${fieldName}-error-text`)
+
+        if (fieldName !== "id") {
+            if (fieldValue && fieldValue.length >= 5) {
+                values[fieldName] = fieldValue;
+                helperText.innerText = "";
+                field.className = field.className.replace(" input-error", "")
+            } else {
+                helperText.innerText = "El campo debe tener al menos 5 caracteres."
+                field.className = field.className.concat(" input-error")
+                isValid = false
             }
         } else {
-            console.warn("initTodos: #todos-container not found")
+            values[fieldName] = fieldValue;
         }
+    }
+
+    if (isValid) {
+
+        
+        if (!values.id) { // Decidimos si es un nuevo todo o una edición dependiendo de si el id viene vacío o no
+            await fetch(MOCKAPI_URL, {
+                method: "POST",
+                body: JSON.stringify(values)
+            })
+        } else {
+            await fetch(`${MOCKAPI_URL}/${values.id}`, {
+                method: "PUT",
+                body: JSON.stringify(values)
+            })
+        }
+        
+        // await fetch(`${MOCKAPI_URL}/${values.id || ""}`, {
+        //     method: !values.id ? "POST : "PUT",
+        //     body: JSON.stringify(values)
+        // })
+
+        const responseTotalList = await fetch(MOCKAPI_URL)
+        const todoList = await responseTotalList.json()
+        renderTodoList(todoList)
+
+        const form = document.getElementById("todo-form")
+        form.reset()
+        document.getElementById("id").value = ""
+    } else {
+        alert("Formulario contiene errores")
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    window.initTodos = async () => {
+        const response = await fetch(MOCKAPI_URL)
+        const todoList = await response.json()
+        renderTodoList(todoList)
     }
 })
 
@@ -41,24 +94,13 @@ const searchTodo = async (e) => {
     const searchInput = document.getElementById("search")
     const valueString = searchInput.value
 
-    const response = await fetch(`https://698e6503aded595c2531c0eb.mockapi.io/api/todos?title=${valueString}`)
+    const response = await fetch(`${MOCKAPI_URL}?title=${valueString}`)
     const todoList = await response.json()
-    const todosContainer = document.getElementById("todos-container")
-    todosContainer.innerHTML = ""
-
-    if (todosContainer) {
-        for (let index = 0; index < todoList.length; index++) {
-            const todo = todoList[index];
-            const renderCard = todoCard(todo.id, todo.title, todo.dueDate, todo.body)
-            todosContainer.appendChild(renderCard)
-        }
-    } else {
-        console.warn("initTodos: #todos-container not found")
-    }
+    renderTodoList(todoList)
 }
 
 const editTodo = async id => {
-    const response = await fetch(`https://698e6503aded595c2531c0eb.mockapi.io/api/todos/${id}`)
+    const response = await fetch(`${MOCKAPI_URL}/${id}`)
     const editableTodo = await response.json()
     
     const inputs = document.getElementsByClassName("form__input");
@@ -67,5 +109,19 @@ const editTodo = async id => {
         const field = inputs[index];
         const fieldName = field.name;
         field.value = fieldName === "dueDate" ? editableTodo[fieldName].split("T")[0] : editableTodo[fieldName]
+    }
+}
+
+const renderTodoList = todoList => {
+    const todosContainer = document.getElementById("todos-container")
+    todosContainer.innerHTML = ""
+    if (todosContainer) {
+        for (let index = 0; index < todoList.length; index++) {
+            const todo = todoList[index];
+            const renderCard = todoCard(todo.id, todo.title, todo.dueDate, todo.body)
+            todosContainer.appendChild(renderCard)
+        }
+    } else {
+        console.warn("initTodos: #todos-container not found")
     }
 }
